@@ -1,0 +1,3 @@
+import { Sim } from '../src/sim.js';
+export const run = b => { const s = new Sim(b), d = s.doms.find(q => q.src === b.start), k = b.startDir; s.push(d, d.nx * k, d.nz * k, 1.5); let t = 0; while (t < 150) { s.step(1 / 120); t += 1 / 120; if (s.finished) break; } return { s, t }; };
+export const trace = (b, g, r, j) => { const ox = (r() - 0.5) * 2 * j, oz = (r() - 0.5) * 2 * j, ex = (r() - 0.5) * 2 * j, ez = (r() - 0.5) * 2 * j, n = g.length - 1, q = i => ({ x: g[i][0] + ox + (ex - ox) * i / n + (r() - 0.5) * 0.25, z: g[i][1] + oz + (ez - oz) * i / n + (r() - 0.5) * 0.25 }), st = 1 + Math.floor(r() * 3); const p0 = q(0); b.beginStroke(p0, 7); for (let i = st; i < n; i += st) b.strokeTo(q(i)); b.endStroke(q(n)); };

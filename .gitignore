@@ -2,9 +2,15 @@
 *.jks
 *.keystore
 *.p12
+pass.txt
+key/
 keystore.properties
 local.properties
 
 node_modules/
 build/
 .gradle/
+
+# できあがったもの
+out/
+*.apk
