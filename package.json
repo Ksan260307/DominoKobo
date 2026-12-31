@@ -3,8 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "web": "bash web.sh",
-    "apk": "bash build.sh"
+    "web": "esbuild src/boot.js --bundle --minify --format=iife --target=safari15 --charset=utf8 --legal-comments=none --define:__WEB__=true --outfile=out/web.js --log-level=warning && node web.mjs out/web.js out/domino-kobo-web.html",
+    "apk": "python build_apk.py"
   },
   "dependencies": {
     "three": "0.170.0"

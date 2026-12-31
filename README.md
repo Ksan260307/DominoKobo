@@ -29,30 +29,33 @@ python -m http.server 5309 --bind 127.0.0.1 --directory docs
 | `docs/index.html` | できあがったページ。プログラムと three.js を 1 つにまとめ、圧縮したもの |
 | `src/` | ゲーム本体のソース。ページと Android 版で同じものを使う |
 | `app/` | Android 版（WebView でゲームを開く）とアイコン |
-| `build.sh`・`web.sh`・`web.mjs` | Android 版とページを作る |
+| `build_apk.py`・`web.sh`・`web.mjs` | Android 版とページを作る |
 | `test/`・`tools/` | 試験と、見本の盤 20 個の設計図・それを焼く道具 |
 | `開発メモ.md`・`素材と出どころ.md` | しくみ・試験の使い方と、使った素材 |
 | `THIRD_PARTY_LICENSES.md` | 使っているライブラリのライセンス |
 
 ## 作り直す
 
-bash で動かします（Windows なら WSL か Git Bash）。Node.js が要ります。
+[Node.js](https://nodejs.org/) が要ります。
 
-```bash
+```powershell
 npm install
-npm run web                      # out/domino-kobo-web.html ができる
-cp out/domino-kobo-web.html docs/index.html
+npm run web
 ```
 
-Android 版は、Ubuntu（WSL でもよい）で作ります。
+`out/domino-kobo-web.html` ができます。`docs/index.html` は、これを置いたものです。
 
-```bash
-sudo apt install aapt apksigner zipalign dalvik-exchange libandroid-23-java openjdk-21-jdk-headless
-KEYDIR=<署名鍵のフォルダ> npm run apk    # out/domino-kobo-0.5.apk ができる
+### Android 版
+
+ほかに、Python 3.11 以上、JDK 17 以上、Android SDK（build-tools と platforms）が要ります。場所は `ANDROID_HOME` と `JAVA_HOME` で教えます。
+
+```powershell
+npm run apk
 ```
 
-署名鍵は、このリポジトリに入っていません。`KEYDIR`（指定しなければ `~/.android-keys/domino-kobo`）に鍵がないと、新しい鍵を作って署名します。
-新しい鍵で作った APK は、前の鍵で入れたアプリに上書きできません。
+`out/domino-kobo-0.5.apk` ができます。署名鍵は、このリポジトリに入っていません。
+はじめて作るときだけ `python build_apk.py --new-key` で鍵を作ります。置き場所は、リポジトリと同じドライブの `AndroidKeys/domino-kobo` です（`APK_KEYS` で変えられます）。
+鍵をなくすと、入れてあるアプリを新しい版にできません。違う鍵で作った前の版が入っているスマホでは、消してから入れます（保存も消えます）。
 
 試験の使い方は `開発メモ.md` にあります。`test/saves.mjs` には、前の版（0.1 と 0.2）の APK の中身も要ります（入っていません）。
 
