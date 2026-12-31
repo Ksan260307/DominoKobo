@@ -1,0 +1,10 @@
+# APK の署名鍵（公開しない）
+*.jks
+*.keystore
+*.p12
+keystore.properties
+local.properties
+
+node_modules/
+build/
+.gradle/
