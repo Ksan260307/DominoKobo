@@ -54,7 +54,7 @@ npm run apk
 ```
 
 `out/domino-kobo-0.5.apk` ができます。署名鍵は、このリポジトリに入っていません。
-はじめて作るときだけ `python build_apk.py --new-key` で鍵を作ります。置き場所は、リポジトリと同じドライブの `AndroidKeys/domino-kobo` です（`APK_KEYS` で変えられます）。
+はじめて作るときだけ `python build_apk.py --new-key` で鍵を作ります。置き場所は、リポジトリと同じドライブの `git/AndroidKeys/domino-kobo` です（`APK_KEYS` で変えられます）。
 鍵をなくすと、入れてあるアプリを新しい版にできません。違う鍵で作った前の版が入っているスマホでは、消してから入れます（保存も消えます）。
 
 試験の使い方は `開発メモ.md` にあります。`test/saves.mjs` には、前の版（0.1 と 0.2）の APK の中身も要ります（入っていません）。
